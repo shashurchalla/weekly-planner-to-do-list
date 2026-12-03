@@ -1,0 +1,22 @@
+# dependencies and build output
+node_modules/
+dist/
+out/
+
+# never commit your own data, keys or local config
+.env
+.env.*
+*.local.json
+planner.json
+ai-memory.md
+chat-history.json
+reminders-state.json
+
+# editor / OS clutter
+.vscode/
+.idea/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini

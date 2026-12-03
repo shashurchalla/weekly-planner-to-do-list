@@ -1,0 +1,82 @@
+{
+  "name": "weekly-plan",
+  "productName": "Weekly Plan",
+  "version": "1.10.2",
+  "description": "A glassy Windows overlay for planning your week — workouts, meals, classes, anything — with optional AI.",
+  "main": "src/main.js",
+  "author": "Shashu",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64 --publish never",
+    "dist:portable": "electron-builder --win portable --x64 --publish never",
+    "dist:installer": "electron-builder --win nsis --x64 --publish never",
+    "test:e2e": "node tests/run.js"
+  },
+  "build": {
+    "appId": "com.shashu.weeklyplan",
+    "productName": "Weekly Plan",
+    "files": [
+      "src/**/*",
+      "build/icon.ico",
+      "build/icon.png",
+      "examples/**/*",
+      "!node_modules/koffi/build/koffi/!(win32_x64)/**",
+      "!node_modules/koffi/src/**",
+      "!node_modules/koffi/doc/**",
+      "!node_modules/koffi/vendor/**",
+      "!node_modules/koffi/lib/**"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "afterPack": "build/afterPack.js",
+    "win": {
+      "target": [
+        "nsis",
+        "portable",
+        "zip"
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "WeeklyPlan-${version}-portable.exe"
+    },
+    "asarUnpack": [
+      "node_modules/koffi/build/koffi/win32_x64/**"
+    ],
+    "artifactName": "WeeklyPlan-${version}-win-${arch}.${ext}",
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Weekly Plan",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "uninstallDisplayName": "Weekly Plan",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "WeeklyPlan-Setup-${version}.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^37.10.3",
+    "electron-builder": "^26.18.0",
+    "playwright-core": "^1.65.2",
+    "resedit": "^3.1.1"
+  },
+  "dependencies": {
+    "koffi": "^2.16.4"
+  },
+  "keywords": [
+    "planner",
+    "weekly-planner",
+    "overlay",
+    "electron",
+    "windows",
+    "productivity",
+    "ai"
+  ]
+}

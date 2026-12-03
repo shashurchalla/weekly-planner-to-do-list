@@ -1,0 +1,24 @@
+# Checks every push and pull request: installs, runs the unit tests and packages the app (no installer).
+name: Build
+
+on:
+  push:
+    branches: ['main']
+  pull_request:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Unit tests
+        run: |
+          node tests/unit/adapters.test.js
+          node tests/unit/context.test.js
+      - name: Package (unpacked app)
+        run: npx electron-builder --win --x64 --dir --publish never

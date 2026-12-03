@@ -1,0 +1,7 @@
+{
+  "id": "quick-add",
+  "name": "Quick add",
+  "version": "1.0.0",
+  "description": "Example plugin: adds commands to the ••• > Plugins menu.",
+  "main": "index.js"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "ai-assistant",
+  "name": "AI assistant (OpenAI-compatible / Ollama)",
+  "version": "1.0.0",
+  "description": "Lets you edit your plan by asking in plain English (Ctrl+K). Works with Ollama, LM Studio, OpenAI, OpenRouter and other OpenAI-compatible APIs.",
+  "main": "index.js"
+}

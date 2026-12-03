@@ -1,0 +1,6 @@
+{
+  "name": "Ollama (local)",
+  "baseUrl": "http://localhost:11434/v1",
+  "model": "llama3.1",
+  "apiKey": ""
+}

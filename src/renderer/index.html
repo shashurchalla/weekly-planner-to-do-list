@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weekly Plan</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell" id="shell">
+    <header class="titlebar" id="titlebar">
+      <div class="drag"></div>
+      <div class="tb-left" id="tb-left"></div>
+      <div class="tb-ai" id="tb-ai"></div><!-- where the AI bar docks when you scroll -->
+      <div class="tb-buttons">
+        <button class="tb-btn" id="btn-menu" title="Menu"><svg class="ico" viewBox="0 0 16 4" width="16" height="4" aria-hidden="true"><circle cx="2" cy="2" r="1.6" fill="currentColor"/><circle cx="8" cy="2" r="1.6" fill="currentColor"/><circle cx="14" cy="2" r="1.6" fill="currentColor"/></svg></button>
+        <button class="tb-btn" id="btn-settings" title="Settings"><svg class="ico" viewBox="0 0 18 18" width="15" height="15" aria-hidden="true"><path d="M14.45 7.32 L16.25 7.53 L16.25 10.47 L14.45 10.68 L14.04 11.66 L15.17 13.09 L13.09 15.17 L11.66 14.04 L10.68 14.45 L10.47 16.25 L7.53 16.25 L7.32 14.45 L6.34 14.04 L4.91 15.17 L2.83 13.09 L3.96 11.66 L3.55 10.68 L1.75 10.47 L1.75 7.53 L3.55 7.32 L3.96 6.34 L2.83 4.91 L4.91 2.83 L6.34 3.96 L7.32 3.55 L7.53 1.75 L10.47 1.75 L10.68 3.55 L11.66 3.96 L13.09 2.83 L15.17 4.91 L14.04 6.34 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="9" cy="9" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <button class="tb-btn" id="btn-min" title="Hide (Esc)"><span class="g-min"></span></button>
+        <button class="tb-btn" id="btn-max" title="Full screen (F11)"><span class="g-max"></span></button>
+        <button class="tb-btn close" id="btn-close" title="Close"><span class="g-close"></span></button>
+      </div>
+    </header>
+
+    <div class="page" id="page"><!-- header + AI bar + plan: scrolls as one when the window is short -->
+    <section class="head" id="head"></section>
+    <section class="ai-bar" id="ai-bar" hidden>
+      <div class="ai-input-wrap">
+        <textarea id="ai-input" rows="1" autocomplete="off" spellcheck="false" placeholder="Ask AI to change your plan…"></textarea>
+        <button class="ai-mode" id="ai-mode" title="Review: you approve AI changes first">Review</button>
+        <button class="ai-send" id="ai-send" title="Send (Enter) · new line: Shift+Enter"><span class="g-send"></span></button>
+      </div>
+      <div class="ai-panel glass-pop" id="ai-panel" hidden></div>
+    </section>
+    <div class="rule"></div>
+    <main class="content" id="content" tabindex="-1"></main>
+    </div>
+    <footer class="hint" id="hint"></footer>
+  </div>
+
+  <div class="rz n" data-edge="n"></div><div class="rz s" data-edge="s"></div>
+  <div class="rz e" data-edge="e"></div><div class="rz w" data-edge="w"></div>
+  <div class="rz ne" data-edge="ne"></div><div class="rz nw" data-edge="nw"></div>
+  <div class="rz se" data-edge="se"></div><div class="rz sw" data-edge="sw"></div>
+
+  <div class="settings-panel glass-pop app-glass" id="settings-panel" hidden>
+    <div class="sp-head" title="Drag to move · drag outside the app to open in its own window">
+      <div class="sp-title">Settings</div>
+      <button class="tb-btn sp-pop" title="Open in its own window"><svg class="ico" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 8 8M6.5 3.5h-3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="tb-btn sp-dock" title="Put back inside the app"><svg class="ico" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 2.5v7M5 6.5l3 3 3-3M2.5 11v1.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="tb-btn close sp-close" title="Close (Esc)"><span class="g-close"></span></button>
+    </div>
+    <div class="sp-body"></div>
+    <div class="sp-rz n" data-edge="n"></div><div class="sp-rz s" data-edge="s"></div>
+    <div class="sp-rz e" data-edge="e"></div><div class="sp-rz w" data-edge="w"></div>
+    <div class="sp-rz ne" data-edge="ne"></div><div class="sp-rz nw" data-edge="nw"></div>
+    <div class="sp-rz se" data-edge="se"></div><div class="sp-rz sw" data-edge="sw"></div>
+  </div>
+  <!-- motion blur for the AI bar's flight into the title bar (the blur follows its speed) -->
+  <svg class="fx-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+    <filter id="ai-mblur" x="-40%" y="-160%" width="180%" height="420%" color-interpolation-filters="sRGB"><feGaussianBlur id="ai-mblur-g" in="SourceGraphic" stdDeviation="0 0"/></filter>
+  </defs></svg>
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="menu glass-pop" id="menu" hidden></div>
+  <div class="modal-wrap" id="modal" hidden></div>
+  <div class="toast glass-pop" id="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
