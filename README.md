@@ -6,7 +6,7 @@
 
 <p align="center">
   A glassy, always-on-top planner for your week — workouts, meals, classes, anything.<br>
-  Keyboard-first, private by design, with an optional AI that edits your plan for you.
+  Keyboard-first, private by design, with an optional AI that edits your plans for you.
 </p>
 
 <p align="center">
@@ -60,7 +60,7 @@ The first time it opens, a short **tutorial** walks you through it on a practice
 <td><b>Plan a day in seconds.</b> Categories hold tasks; click to check off, double-click to open. Tasks can be
 <i>normal</i>, <i>this week only</i>, <i>weekly</i> (repeats every week) or a <i>reminder</i> with a Windows notification.</td>
 <td><b>Ask an AI, in plain words.</b> “Add a protein shake every day except Tue and Sat.” See the changes first
-(or let it apply them), undo anything. Bring your own: Gemini, OpenAI, Claude, Groq, OpenRouter… or Ollama on your PC.</td>
+(or let it apply them), undo anything. Use your own: Gemini, OpenAI, Claude, Groq, OpenRouter… or Ollama on your PC.</td>
 </tr>
 <tr>
 <td width="50%"><img src="docs/images/colors.png" alt="Settings: colours and the colour picker"></td>
@@ -73,6 +73,21 @@ Frosted / Clear / Solid glass; fades when you click away; click-through.</td>
 guide for connecting an AI (with a key, or locally with Ollama).</td>
 </tr>
 </table>
+
+### Click-through: keep your plan in view, click right through it
+
+<p align="center">
+  <img src="docs/images/clickthrough.webp" alt="Pressing Ctrl+Alt+Space fades Weekly Plan and lets a click go through it to play the video underneath" width="860">
+</p>
+
+Weekly Plan is made to sit on top of whatever you're doing. Press **`Ctrl+Alt+Space`** from any app and it fades
+and lets your mouse pass straight through: click, scroll and drag in the video, game or page underneath while your
+plan stays on screen. Press it again to use the plan.
+
+- **Choose how visible it stays** while you click through: *Settings → Look → Opacity in click-through*, all the way down to 1 %.
+- **Turn it on your way:** the shortcut (change it in *Settings → General*), the ••• menu or the tray icon.
+- **Or let it happen by itself:** a context rule can switch click-through on whenever a certain app is in front,
+  or whenever a fullscreen app or game is (*Settings → Context*).
 
 **More:**
 - **An overlay, not another window to find** — always on top (even over borderless games), a global shortcut to show/hide (`Ctrl+Shift+Space`), snaps to screen edges, multi-monitor aware, and a compact widget mode.
@@ -159,8 +174,6 @@ tests/             unit and end-to-end tests
 ## Contributing
 
 Bug reports, ideas and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
-Please never paste API keys, your plan or your AI memory into an issue.
-
 ## License
 
 [MIT](LICENSE) © 2026 Shashu
